@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.GradingController"
+      spacing="14" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="⭐" style="-fx-font-size:28px;"/>
+        <Label text="Grading Rules Configuration" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+    </HBox>
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tbl" HBox.hgrow="ALWAYS" styleClass="data-tbl">
+            <columns>
+                <TableColumn fx:id="colGrade"  text="Grade"     prefWidth="80"/>
+                <TableColumn fx:id="colMin"    text="Min Score" prefWidth="100"/>
+                <TableColumn fx:id="colMax"    text="Max Score" prefWidth="100"/>
+                <TableColumn fx:id="colRemark" text="Remark"    prefWidth="150"/>
+                <TableColumn fx:id="colGPA"    text="GPA Pts"   prefWidth="90"/>
+                <TableColumn fx:id="colAct"    text="Actions"   prefWidth="140" sortable="false"/>
+            </columns>
+        </TableView>
+        <VBox styleClass="form-card" prefWidth="260" spacing="10">
+            <padding><Insets top="18" bottom="18" left="16" right="16"/></padding>
+            <Label fx:id="formTitle" text="Add Grade Rule" styleClass="form-title"/>
+            <Label text="Grade *" styleClass="field-lbl"/><TextField fx:id="gradeFld" promptText="A" styleClass="input-field"/>
+            <Label text="Min Score *" styleClass="field-lbl"/><TextField fx:id="minFld" promptText="70" styleClass="input-field"/>
+            <Label text="Max Score *" styleClass="field-lbl"/><TextField fx:id="maxFld" promptText="100" styleClass="input-field"/>
+            <Label text="Remark *" styleClass="field-lbl"/><TextField fx:id="remarkFld" promptText="Excellent" styleClass="input-field"/>
+            <Label text="GPA Points *" styleClass="field-lbl"/><TextField fx:id="gpaFld" promptText="4.0" styleClass="input-field"/>
+            <HBox spacing="8">
+                <Button fx:id="saveBtn" text="Save" onAction="#doSave" styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Clear" onAction="#doClear" styleClass="btn-secondary" prefWidth="60"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

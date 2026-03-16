@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.ReportsController"
+      spacing="14" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="📄" style="-fx-font-size:28px;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label text="Report Cards" styleClass="page-title"/>
+            <Label text="Cameroon-style reports — export as PDF, Word, or Excel with QR code." styleClass="page-sub"/>
+        </VBox>
+        <ProgressIndicator fx:id="spinner" prefWidth="26" prefHeight="26"/>
+    </HBox>
+    <!-- Selection + Export Bar -->
+    <HBox styleClass="sel-bar" spacing="12" alignment="CENTER_LEFT">
+        <padding><Insets top="12" bottom="12" left="16" right="16"/></padding>
+        <VBox spacing="4"><Label text="Class" styleClass="field-lbl"/><ComboBox fx:id="classCmb" prefWidth="140" promptText="Class"/></VBox>
+        <VBox spacing="4"><Label text="Student" styleClass="field-lbl"/><ComboBox fx:id="stuCmb" prefWidth="190" promptText="Student"/></VBox>
+        <VBox spacing="4"><Label text="Semester" styleClass="field-lbl"/><ComboBox fx:id="semCmb" prefWidth="190" promptText="Semester"/></VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <VBox spacing="4" alignment="BOTTOM_LEFT">
+            <Label text="Export" styleClass="field-lbl"/>
+            <HBox spacing="8">
+                <Button fx:id="btnPDF"    text="📄 PDF"   onAction="#doPDF"    styleClass="btn-primary"   prefHeight="34"/>
+                <Button fx:id="btnWord"   text="📝 Word"  onAction="#doWord"   styleClass="btn-info"      prefHeight="34"/>
+                <Button fx:id="btnExcel"  text="📊 Excel" onAction="#doExcel"  styleClass="btn-success"   prefHeight="34"/>
+                <Button fx:id="btnAllPDF" text="📦 All PDFs" onAction="#doAllPDF" styleClass="btn-secondary" prefHeight="34"/>
+            </HBox>
+        </VBox>
+    </HBox>
+    <Label fx:id="statusLbl" text="" styleClass="status-lbl"/>
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <!-- Marks preview -->
+        <VBox HBox.hgrow="ALWAYS" spacing="6">
+            <Label text="📊  Performance Preview" styleClass="section-sub"/>
+            <TableView fx:id="tbl" VBox.vgrow="ALWAYS" styleClass="data-tbl">
+                <columns>
+                    <TableColumn fx:id="colSubj"   text="Subject"    prefWidth="180"/>
+                    <TableColumn fx:id="colTest"   text="Test /40"   prefWidth="80"/>
+                    <TableColumn fx:id="colExam"   text="Exam /60"   prefWidth="80"/>
+                    <TableColumn fx:id="colTotal"  text="Total /100" prefWidth="90"/>
+                    <TableColumn fx:id="colGrade"  text="Grade"      prefWidth="65"/>
+                    <TableColumn fx:id="colRemark" text="Remark"     prefWidth="110"/>
+                </columns>
+            </TableView>
+        </VBox>
+        <!-- Summary + QR -->
+        <VBox spacing="12" prefWidth="240">
+            <VBox styleClass="info-card" spacing="10">
+                <padding><Insets top="14" bottom="14" left="14" right="14"/></padding>
+                <Label text="📋  Summary" styleClass="form-title"/>
+                <VBox spacing="3"><Label text="Average Score" styleClass="field-lbl"/><Label fx:id="avgLbl" text="–" styleClass="sum-val"/></VBox>
+                <Separator/>
+                <VBox spacing="3"><Label text="GPA" styleClass="field-lbl"/><Label fx:id="gpaLbl" text="–" styleClass="sum-val"/></VBox>
+                <Separator/>
+                <VBox spacing="3"><Label text="Class Position" styleClass="field-lbl"/><Label fx:id="posLbl" text="–" styleClass="sum-val"/></VBox>
+                <Separator/>
+                <VBox spacing="3"><Label text="Overall Remark" styleClass="field-lbl"/><Label fx:id="remarkLbl" text="–" styleClass="sum-remark" wrapText="true"/></VBox>
+            </VBox>
+            <VBox styleClass="info-card" spacing="8" alignment="CENTER">
+                <padding><Insets top="12" bottom="12" left="12" right="12"/></padding>
+                <Label text="📱  QR Code" styleClass="form-title"/>
+                <ImageView fx:id="qrView" fitWidth="140" fitHeight="140" preserveRatio="true" smooth="true"/>
+                <Label fx:id="qrLabel" text="Select student to generate QR" styleClass="hint-txt" wrapText="true" textAlignment="CENTER"/>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

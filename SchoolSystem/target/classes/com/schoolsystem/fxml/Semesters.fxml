@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.SemestersController"
+      spacing="14" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="📅" style="-fx-font-size:28px;"/>
+        <Label text="Semester Management" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+    </HBox>
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tbl" HBox.hgrow="ALWAYS" styleClass="data-tbl">
+            <columns>
+                <TableColumn fx:id="colId"   text="ID"            prefWidth="50"/>
+                <TableColumn fx:id="colName" text="Semester"      prefWidth="180"/>
+                <TableColumn fx:id="colYear" text="Academic Year" prefWidth="140"/>
+                <TableColumn fx:id="colAct"  text="Actions"       prefWidth="200" sortable="false"/>
+            </columns>
+        </TableView>
+        <VBox styleClass="form-card" prefWidth="260" spacing="10">
+            <padding><Insets top="18" bottom="18" left="16" right="16"/></padding>
+            <Label fx:id="formTitle" text="Add Semester" styleClass="form-title"/>
+            <Label text="Name *" styleClass="field-lbl"/><TextField fx:id="nameFld" promptText="e.g. Third Term" styleClass="input-field"/>
+            <Label text="Academic Year *" styleClass="field-lbl"/><TextField fx:id="yearFld" promptText="e.g. 2024/2025" styleClass="input-field"/>
+            <CheckBox fx:id="currentChk" text="Set as Current Semester"/>
+            <HBox spacing="8">
+                <Button fx:id="saveBtn" text="Save" onAction="#doSave" styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Clear" onAction="#doClear" styleClass="btn-secondary" prefWidth="60"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

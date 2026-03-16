@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.schoolsystem.controller.AdminDashboardController"
+            fx:id="mainPane" prefWidth="1300" prefHeight="780" styleClass="dash-root">
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="12" prefHeight="54">
+            <padding><Insets left="18" right="18"/></padding>
+            <Label text="🎓" style="-fx-font-size:22px;"/>
+            <Label text="Primary School Academic System" styleClass="bar-title" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="dbStatusLabel" text="● DB" styleClass="db-badge"/>
+            <Separator orientation="VERTICAL" style="-fx-opacity:0.2;"/>
+            <Label fx:id="welcomeLabel" text="Welcome" styleClass="bar-welcome"/>
+            <Button fx:id="themeBtn" text="🌙" onAction="#onTheme" styleClass="btn-icon-sm"/>
+            <Button text="🚪" onAction="#onLogout" styleClass="btn-icon-sm btn-icon-danger"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox styleClass="sidebar" prefWidth="210" spacing="2">
+            <padding><Insets top="16" bottom="16" left="8" right="8"/></padding>
+            <Label text="OVERVIEW" styleClass="nav-section"/>
+            <Button fx:id="btnHome"      text="🏠  Dashboard"      onAction="#onHome"      styleClass="nav-btn" maxWidth="Infinity"/>
+            <Label text="PEOPLE" styleClass="nav-section"/>
+            <Button fx:id="btnStudents"  text="👩‍🎓  Students"        onAction="#onStudents"  styleClass="nav-btn" maxWidth="Infinity"/>
+            <Button fx:id="btnLecturers" text="👩‍🏫  Lecturers"       onAction="#onLecturers" styleClass="nav-btn" maxWidth="Infinity"/>
+            <Label text="STRUCTURE" styleClass="nav-section"/>
+            <Button fx:id="btnClasses"   text="🏫  Classes"         onAction="#onClasses"   styleClass="nav-btn" maxWidth="Infinity"/>
+            <Button fx:id="btnSubjects"  text="📚  Subjects"        onAction="#onSubjects"  styleClass="nav-btn" maxWidth="Infinity"/>
+            <Label text="ACADEMICS" styleClass="nav-section"/>
+            <Button fx:id="btnMarks"     text="📝  Marks Entry"     onAction="#onMarks"     styleClass="nav-btn" maxWidth="Infinity"/>
+            <Button fx:id="btnReports"   text="📄  Report Cards"    onAction="#onReports"   styleClass="nav-btn" maxWidth="Infinity"/>
+            <Button fx:id="btnGrading"   text="⭐  Grading Rules"   onAction="#onGrading"   styleClass="nav-btn" maxWidth="Infinity"/>
+            <Button fx:id="btnSemesters" text="📅  Semesters"       onAction="#onSemesters" styleClass="nav-btn" maxWidth="Infinity"/>
+            <Label text="SYSTEM" styleClass="nav-section"/>
+            <Button fx:id="btnBackup"    text="💾  Backup &amp; Restore" onAction="#onBackup" styleClass="nav-btn" maxWidth="Infinity"/>
+            <Button text="🎨  Report Designer"  onAction="#onTemplate" styleClass="nav-btn" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="🚪  Log Out" onAction="#onLogout" styleClass="nav-btn nav-danger" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <padding><Insets top="20" bottom="20" left="22" right="22"/></padding>
+        </StackPane>
+    </center>
+</BorderPane>

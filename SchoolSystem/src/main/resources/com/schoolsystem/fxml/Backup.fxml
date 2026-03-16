@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.BackupController"
+      spacing="18" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="💾" style="-fx-font-size:28px;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS"><Label text="Backup &amp; Restore" styleClass="page-title"/><Label text="Protect your data — export or restore the entire database." styleClass="page-sub"/></VBox>
+        <ProgressIndicator fx:id="spinner" prefWidth="26" prefHeight="26"/>
+    </HBox>
+    <Label fx:id="statusLbl" text="" styleClass="status-lbl"/>
+    <HBox spacing="16">
+        <VBox styleClass="info-card" HBox.hgrow="ALWAYS" spacing="12" alignment="CENTER">
+            <padding><Insets top="28" bottom="28" left="18" right="18"/></padding>
+            <Label text="📤" style="-fx-font-size:40px;"/>
+            <Label text="Export SQL Backup" styleClass="form-title" textAlignment="CENTER"/>
+            <Label text="Saves a full SQL dump. Store it safely." styleClass="page-sub" wrapText="true" textAlignment="CENTER"/>
+            <Button fx:id="exportBtn" text="Export Database Backup" onAction="#doExport" styleClass="btn-primary" prefWidth="210"/>
+        </VBox>
+        <VBox styleClass="info-card" HBox.hgrow="ALWAYS" spacing="12" alignment="CENTER">
+            <padding><Insets top="28" bottom="28" left="18" right="18"/></padding>
+            <Label text="⚡" style="-fx-font-size:40px;"/>
+            <Label text="Quick Auto-Backup" styleClass="form-title" textAlignment="CENTER"/>
+            <Label text="Saves a timestamped backup to your default backup folder." styleClass="page-sub" wrapText="true" textAlignment="CENTER"/>
+            <Button text="Run Auto-Backup Now" onAction="#doAutoBackup" styleClass="btn-success" prefWidth="210"/>
+        </VBox>
+        <VBox styleClass="info-card" HBox.hgrow="ALWAYS" spacing="12" alignment="CENTER">
+            <padding><Insets top="28" bottom="28" left="18" right="18"/></padding>
+            <Label text="📥" style="-fx-font-size:40px;"/>
+            <Label text="Restore from Backup" styleClass="form-title" textAlignment="CENTER"/>
+            <Label text="Load a .sql backup. WARNING: overwrites current data." styleClass="page-sub" wrapText="true" textAlignment="CENTER"/>
+            <Button fx:id="restoreBtn" text="Restore Database" onAction="#doRestore" styleClass="btn-danger" prefWidth="210"/>
+        </VBox>
+    </HBox>
+    <VBox spacing="6" VBox.vgrow="ALWAYS">
+        <Label text="Activity Log" styleClass="section-sub"/>
+        <TextArea fx:id="logArea" editable="false" VBox.vgrow="ALWAYS"
+                  style="-fx-font-family:monospace;-fx-font-size:12;"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,233 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   PRIMARY SCHOOL SYSTEM  — Main Stylesheet (Light Mode)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Root ─────────────────────────────────────────────────────────────────── */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f1f5f9;
+}
+
+/* ── Login ────────────────────────────────────────────────────────────────── */
+.login-root   { -fx-background-color: #f1f5f9; }
+.login-brand  {
+    -fx-background-color: linear-gradient(to bottom, #1e3a5f, #2563eb, #3b82f6);
+}
+.login-form   {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.14), 22, 0, -4, 0);
+}
+.brand-title  { -fx-font-size:26px; -fx-font-weight:bold; -fx-text-fill:#ffffff; }
+.brand-subtitle { -fx-font-size:14px; -fx-text-fill:#bfdbfe; }
+.brand-feat   { -fx-font-size:13px; -fx-text-fill:#dbeafe; }
+.brand-ver    { -fx-font-size:11px; -fx-text-fill:#93c5fd; }
+.login-title  { -fx-font-size:25px; -fx-font-weight:bold; -fx-text-fill:#1e293b; }
+.login-sub    { -fx-font-size:13px; -fx-text-fill:#64748b; }
+.error-msg    {
+    -fx-text-fill:#dc2626; -fx-font-size:12px;
+    -fx-background-color:#fef2f2; -fx-border-color:#fecaca;
+    -fx-border-radius:6; -fx-background-radius:6; -fx-padding:8 12;
+}
+
+/* ── Dashboard ────────────────────────────────────────────────────────────── */
+.dash-root    { -fx-background-color: #f1f5f9; }
+.top-bar      {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);
+}
+.bar-title    { -fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#1e293b; }
+.bar-welcome  { -fx-font-size:13px; -fx-text-fill:#475569; }
+.db-badge     { -fx-font-size:12px; -fx-font-weight:bold; }
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
+.sidebar        { -fx-background-color: #1e293b; }
+.nav-section    { -fx-text-fill:#64748b; -fx-font-size:10px; -fx-font-weight:bold; -fx-padding:10 8 3 8; }
+.nav-btn        {
+    -fx-background-color: transparent; -fx-text-fill:#cbd5e1;
+    -fx-font-size:13px; -fx-alignment:CENTER-LEFT; -fx-padding:9 12;
+    -fx-background-radius:8; -fx-cursor:hand; -fx-border-color:transparent;
+}
+.nav-btn:hover  { -fx-background-color:#334155; -fx-text-fill:#f8fafc; }
+.nav-active     { -fx-background-color:#2563eb !important; -fx-text-fill:#ffffff !important; -fx-font-weight:bold; }
+.nav-danger     { -fx-text-fill:#f87171 !important; }
+.nav-danger:hover { -fx-background-color:#7f1d1d !important; -fx-text-fill:#ffffff !important; }
+
+/* ── Content ──────────────────────────────────────────────────────────────── */
+.content-area { -fx-background-color: #f1f5f9; }
+.view-root    { -fx-padding:0; }
+
+/* ── Page headers ─────────────────────────────────────────────────────────── */
+.page-title   { -fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#1e293b; }
+.page-sub     { -fx-font-size:13px; -fx-text-fill:#64748b; }
+.section-sub  { -fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#334155; }
+.form-title   { -fx-font-size:15px; -fx-font-weight:bold; -fx-text-fill:#1e293b; }
+.card-title   { -fx-font-size:13px; -fx-font-weight:bold; -fx-text-fill:#475569; }
+.card-value   { -fx-font-size:13px; -fx-text-fill:#1e293b; }
+.field-lbl    { -fx-font-size:12px; -fx-font-weight:bold; -fx-text-fill:#475569; }
+.hint-txt     { -fx-font-size:11px; -fx-text-fill:#94a3b8; }
+.status-lbl   { -fx-font-size:12px; -fx-font-weight:bold; }
+
+/* ── Stat cards ───────────────────────────────────────────────────────────── */
+.stat-card    { -fx-background-radius:12; -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.10),10,0,0,2); }
+.stat-card:hover { -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.22),16,0,0,4); -fx-scale-x:1.02; -fx-scale-y:1.02; }
+.blue   { -fx-background-color:linear-gradient(to bottom right,#2563eb,#3b82f6); }
+.green  { -fx-background-color:linear-gradient(to bottom right,#16a34a,#22c55e); }
+.orange { -fx-background-color:linear-gradient(to bottom right,#d97706,#f59e0b); }
+.purple { -fx-background-color:linear-gradient(to bottom right,#7c3aed,#8b5cf6); }
+.stat-num { -fx-font-size:36px; -fx-font-weight:bold; -fx-text-fill:#ffffff; }
+.stat-lbl { -fx-font-size:12px; -fx-text-fill:rgba(255,255,255,0.85); }
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+.info-card, .form-card {
+    -fx-background-color:#ffffff; -fx-background-radius:10;
+    -fx-border-color:#e2e8f0; -fx-border-radius:10; -fx-border-width:1;
+    -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.05),8,0,0,2);
+}
+.badge-blue   { -fx-background-color:#dbeafe; -fx-text-fill:#1d4ed8; -fx-font-weight:bold; -fx-padding:5 12; -fx-background-radius:20; -fx-font-size:12px; }
+.sum-val      { -fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#2563eb; }
+.sum-remark   { -fx-font-size:13px; -fx-font-weight:bold; }
+
+/* ── Form fields ──────────────────────────────────────────────────────────── */
+.input-field  {
+    -fx-background-color:#f8fafc; -fx-border-color:#e2e8f0;
+    -fx-border-radius:7; -fx-background-radius:7; -fx-padding:8 12; -fx-font-size:13px;
+}
+.input-field:focused { -fx-border-color:#2563eb; -fx-background-color:#ffffff; }
+.search-fld   {
+    -fx-background-color:#ffffff; -fx-border-color:#e2e8f0;
+    -fx-border-radius:20; -fx-background-radius:20; -fx-padding:8 16; -fx-font-size:13px;
+}
+.search-fld:focused { -fx-border-color:#2563eb; }
+
+/* ── Selection bar ────────────────────────────────────────────────────────── */
+.sel-bar {
+    -fx-background-color:#ffffff; -fx-background-radius:10;
+    -fx-border-color:#e2e8f0; -fx-border-radius:10; -fx-border-width:1;
+    -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.04),6,0,0,2);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.btn-primary {
+    -fx-background-color:#2563eb; -fx-text-fill:#ffffff; -fx-font-weight:bold;
+    -fx-font-size:13px; -fx-background-radius:8; -fx-padding:9 18; -fx-cursor:hand;
+}
+.btn-primary:hover { -fx-background-color:#1d4ed8; -fx-effect:dropshadow(gaussian,rgba(37,99,235,0.4),8,0,0,2); }
+.btn-primary:pressed { -fx-background-color:#1e40af; }
+
+.btn-secondary {
+    -fx-background-color:#f1f5f9; -fx-text-fill:#475569; -fx-font-size:13px;
+    -fx-background-radius:8; -fx-padding:9 18; -fx-cursor:hand;
+    -fx-border-color:#e2e8f0; -fx-border-radius:8;
+}
+.btn-secondary:hover { -fx-background-color:#e2e8f0; }
+
+.btn-success { -fx-background-color:#16a34a; -fx-text-fill:#ffffff; -fx-font-weight:bold; -fx-font-size:13px; -fx-background-radius:8; -fx-padding:9 18; -fx-cursor:hand; }
+.btn-success:hover { -fx-background-color:#15803d; }
+
+.btn-info    { -fx-background-color:#0ea5e9; -fx-text-fill:#ffffff; -fx-font-size:12px; -fx-background-radius:7; -fx-padding:6 14; -fx-cursor:hand; }
+.btn-info:hover { -fx-background-color:#0284c7; }
+
+.btn-warning { -fx-background-color:#f59e0b; -fx-text-fill:#ffffff; -fx-font-size:12px; -fx-background-radius:7; -fx-padding:6 12; -fx-cursor:hand; }
+.btn-warning:hover { -fx-background-color:#d97706; }
+
+.btn-danger  { -fx-background-color:#dc2626; -fx-text-fill:#ffffff; -fx-font-size:12px; -fx-background-radius:7; -fx-padding:6 12; -fx-cursor:hand; }
+.btn-danger:hover { -fx-background-color:#b91c1c; }
+
+.btn-ghost   { -fx-background-color:transparent; -fx-text-fill:#2563eb; -fx-font-size:13px; -fx-cursor:hand; -fx-border-color:transparent; }
+.btn-ghost:hover { -fx-text-fill:#1d4ed8; -fx-underline:true; }
+
+.btn-icon-sm {
+    -fx-background-color:#f1f5f9; -fx-text-fill:#475569; -fx-font-size:16px;
+    -fx-background-radius:8; -fx-border-color:#e2e8f0; -fx-border-radius:8;
+    -fx-cursor:hand; -fx-min-width:36; -fx-min-height:36; -fx-max-width:36; -fx-max-height:36;
+}
+.btn-icon-sm:hover      { -fx-background-color:#e2e8f0; }
+.btn-icon-danger        { -fx-text-fill:#dc2626; }
+.btn-icon-danger:hover  { -fx-background-color:#fee2e2; }
+
+/* ── Table ────────────────────────────────────────────────────────────────── */
+.data-tbl { -fx-background-color:#ffffff; -fx-background-radius:10; -fx-border-color:#e2e8f0; -fx-border-radius:10; -fx-border-width:1; }
+.data-tbl .column-header-background { -fx-background-color:#f8fafc; -fx-background-radius:10 10 0 0; }
+.data-tbl .column-header { -fx-background-color:transparent; -fx-font-weight:bold; -fx-text-fill:#334155; -fx-font-size:12px; -fx-padding:10 8; }
+.data-tbl .table-row-cell { -fx-background-color:#ffffff; -fx-border-color:transparent transparent #f1f5f9 transparent; }
+.data-tbl .table-row-cell:odd { -fx-background-color:#f8fafc; }
+.data-tbl .table-row-cell:hover { -fx-background-color:#dbeafe; -fx-cursor:hand; }
+.data-tbl .table-row-cell:selected { -fx-background-color:#bfdbfe; }
+.data-tbl .table-cell { -fx-padding:8 10; -fx-text-fill:#334155; -fx-alignment:CENTER-LEFT; }
+.marks-tbl .table-cell:selected { -fx-background-color:#dbeafe; -fx-border-color:#2563eb; -fx-border-width:2; }
+
+/* ── Misc Controls ────────────────────────────────────────────────────────── */
+.combo-box { -fx-background-color:#f8fafc; -fx-border-color:#e2e8f0; -fx-border-radius:7; -fx-background-radius:7; -fx-padding:3 8; }
+.combo-box:focused { -fx-border-color:#2563eb; }
+.combo-box .list-cell { -fx-padding:6 10; -fx-text-fill:#1e293b; }
+.text-area { -fx-background-color:#f8fafc; -fx-border-color:#e2e8f0; -fx-border-radius:7; -fx-background-radius:7; }
+.text-area:focused { -fx-border-color:#2563eb; }
+.text-area .content { -fx-background-color:transparent; }
+.list-view { -fx-background-color:#f8fafc; -fx-border-color:#e2e8f0; -fx-border-radius:7; -fx-background-radius:7; }
+.list-view .list-cell { -fx-padding:5 10; -fx-text-fill:#334155; }
+.list-view .list-cell:hover { -fx-background-color:#dbeafe; }
+.date-picker { -fx-background-color:#f8fafc; -fx-border-color:#e2e8f0; -fx-border-radius:7; -fx-background-radius:7; }
+.date-picker:focused { -fx-border-color:#2563eb; }
+.separator .line { -fx-border-color:#e2e8f0; -fx-border-width:1; }
+.check-box .box { -fx-background-color:#f8fafc; -fx-border-color:#cbd5e1; -fx-border-radius:4; -fx-background-radius:4; }
+.check-box:selected .box { -fx-background-color:#2563eb; -fx-border-color:#2563eb; }
+.check-box:selected .mark { -fx-background-color:#ffffff; }
+.progress-indicator { -fx-progress-color:#2563eb; }
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb { -fx-background-color:#cbd5e1; -fx-background-radius:4; }
+.scroll-bar:vertical .thumb:hover, .scroll-bar:horizontal .thumb:hover { -fx-background-color:#94a3b8; }
+.scroll-bar .track { -fx-background-color:transparent; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-background-color:transparent; -fx-padding:2; }
+.tooltip { -fx-background-color:#1e293b; -fx-text-fill:#f8fafc; -fx-font-size:12px; -fx-background-radius:6; -fx-padding:6 10; }
+.slider .track { -fx-background-color:#e2e8f0; }
+.slider .thumb { -fx-background-color:#2563eb; }
+
+/* ── Form Card & Scroll Control ───────────────────────────────────────────── */
+
+/* This applies to the ScrollPane wrapper */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Removes the default border from the scrollpane so it looks seamless */
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Your existing form-card, updated for proper spacing */
+.form-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 20; /* Give the internal fields some breathing room */
+    -fx-spacing: 15; /* Spacing between form rows */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+}
+
+/* Ensure the scrollbar itself matches your light theme */
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-width: 8; /* Thin, modern scrollbar */
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #cbd5e1; /* Soft gray */
+    -fx-background-radius: 10;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}

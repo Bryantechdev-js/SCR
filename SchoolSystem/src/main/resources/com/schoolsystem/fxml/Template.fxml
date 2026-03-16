@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.TemplateController"
+      spacing="14" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="🎨" style="-fx-font-size:28px;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label text="Report Card Designer" styleClass="page-title"/>
+            <Label text="Customize colors, fonts, logo and layout. Changes apply to all future exports." styleClass="page-sub"/>
+        </VBox>
+    </HBox>
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+        <VBox spacing="14" style="-fx-padding:4 0 0 0;">
+            <HBox spacing="14">
+                <!-- School Info -->
+                <VBox styleClass="form-card" HBox.hgrow="ALWAYS" spacing="10">
+                    <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+                    <Label text="🏫  School Information" styleClass="form-title"/>
+                    <Label text="School Name" styleClass="field-lbl"/><TextField fx:id="schoolNameFld" styleClass="input-field"/>
+                    <Label text="Motto / Slogan" styleClass="field-lbl"/><TextField fx:id="mottoFld" styleClass="input-field"/>
+                    <Label text="School Address / City" styleClass="field-lbl"/><TextField fx:id="addressFld" styleClass="input-field"/>
+                    <Label text="Ministry Text (right header)" styleClass="field-lbl"/><TextField fx:id="ministryFld" styleClass="input-field"/>
+                    <Label text="Principal Title" styleClass="field-lbl"/><TextField fx:id="principalFld" styleClass="input-field"/>
+                    <Label text="Term Label" styleClass="field-lbl"/><TextField fx:id="termLabelFld" styleClass="input-field"/>
+                </VBox>
+                <!-- Colors -->
+                <VBox styleClass="form-card" HBox.hgrow="ALWAYS" spacing="10">
+                    <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+                    <Label text="🎨  Colors" styleClass="form-title"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Header Background" styleClass="field-lbl" prefWidth="180"/><ColorPicker fx:id="headerBgPicker"/></HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Header Text" styleClass="field-lbl" prefWidth="180"/><ColorPicker fx:id="headerFgPicker"/></HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Accent / Grade Color" styleClass="field-lbl" prefWidth="180"/><ColorPicker fx:id="accentPicker"/></HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Table Alternate Row" styleClass="field-lbl" prefWidth="180"/><ColorPicker fx:id="tableBgPicker"/></HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Body Text Color" styleClass="field-lbl" prefWidth="180"/><ColorPicker fx:id="textPicker"/></HBox>
+                </VBox>
+            </HBox>
+            <HBox spacing="14">
+                <!-- Font + Size -->
+                <VBox styleClass="form-card" HBox.hgrow="ALWAYS" spacing="10">
+                    <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+                    <Label text="🔤  Fonts &amp; Sizes" styleClass="form-title"/>
+                    <Label text="Font Family" styleClass="field-lbl"/><ComboBox fx:id="fontCmb" maxWidth="Infinity"/>
+                    <Label text="School Name Font Size" styleClass="field-lbl"/>
+                    <Slider fx:id="schoolNameSizeSlider" min="8" max="18" value="12" showTickLabels="true" showTickMarks="true" majorTickUnit="2"/>
+                    <Label text="Body Text Font Size" styleClass="field-lbl"/>
+                    <Slider fx:id="bodySizeSlider" min="6" max="14" value="9" showTickLabels="true" showTickMarks="true" majorTickUnit="2"/>
+                </VBox>
+                <!-- Logo + Options -->
+                <VBox styleClass="form-card" HBox.hgrow="ALWAYS" spacing="10">
+                    <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+                    <Label text="🖼️  Logo &amp; Layout Options" styleClass="form-title"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="📁 Choose Logo Image" onAction="#pickLogo" styleClass="btn-secondary"/>
+                        <Label fx:id="logoPathLbl" text="(no logo)" styleClass="hint-txt" wrapText="true" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Separator/>
+                    <CheckBox fx:id="bilingualChk"      text="Bilingual Header (English + French)"/>
+                    <CheckBox fx:id="showQRChk"         text="Show QR Code on Report Card"/>
+                    <CheckBox fx:id="showDisciplineChk" text="Show Discipline Section"/>
+                    <CheckBox fx:id="showSigChk"        text="Show Signature Lines"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="↩ Reset to Defaults" onAction="#doReset" styleClass="btn-secondary"/>
+                <Button fx:id="saveBtn" text="💾 Save Template" onAction="#doSave" styleClass="btn-primary" prefWidth="200" prefHeight="40"/>
+            </HBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

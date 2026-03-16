@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.MarksController"
+      spacing="14" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="📝" style="-fx-font-size:28px;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS"><Label text="Marks Entry" styleClass="page-title"/><Label text="Double-click Test or Exam cell to enter score. Press Enter to move to next row." styleClass="page-sub"/></VBox>
+        <Label fx:id="avgLbl" text="Average: –" styleClass="badge-blue"/>
+    </HBox>
+    <HBox styleClass="sel-bar" spacing="14" alignment="CENTER_LEFT">
+        <padding><Insets top="12" bottom="12" left="16" right="16"/></padding>
+        <VBox spacing="4"><Label text="Class *" styleClass="field-lbl"/><ComboBox fx:id="classCmb" prefWidth="140" promptText="Class"/></VBox>
+        <VBox spacing="4"><Label text="Subject *" styleClass="field-lbl"/><ComboBox fx:id="subCmb" prefWidth="180" promptText="Subject"/></VBox>
+        <VBox spacing="4"><Label text="Semester *" styleClass="field-lbl"/><ComboBox fx:id="semCmb" prefWidth="190" promptText="Semester"/></VBox>
+        <VBox spacing="4"><Label text=" " styleClass="field-lbl"/><Button fx:id="loadBtn" text="📂 Load Students" onAction="#doLoad" styleClass="btn-info" prefHeight="34"/></VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <VBox spacing="4"><Label text=" " styleClass="field-lbl"/><Button fx:id="saveBtn" text="💾 Save All Marks" onAction="#doSaveAll" styleClass="btn-success" prefHeight="34"/></VBox>
+    </HBox>
+    <Label fx:id="statusLbl" text="" styleClass="status-lbl"/>
+    <TableView fx:id="tbl" VBox.vgrow="ALWAYS" styleClass="data-tbl marks-tbl" editable="true">
+        <columns>
+            <TableColumn fx:id="colNo"    text="#"         prefWidth="40" sortable="false"/>
+            <TableColumn fx:id="colNo2"   text="Stud. No"  prefWidth="85" sortable="false"/>
+            <TableColumn fx:id="colName"  text="Student"   prefWidth="200" sortable="false"/>
+            <TableColumn fx:id="colTest"  text="Test /40"  prefWidth="100" sortable="false"/>
+            <TableColumn fx:id="colExam"  text="Exam /60"  prefWidth="100" sortable="false"/>
+            <TableColumn fx:id="colTotal" text="Total /100" prefWidth="100" sortable="false"/>
+            <TableColumn fx:id="colGrade" text="Grade"     prefWidth="65" sortable="false"/>
+            <TableColumn fx:id="colRemark" text="Remark"   prefWidth="120" sortable="false"/>
+        </columns>
+    </TableView>
+</VBox>

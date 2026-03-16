@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.ClassesController"
+      spacing="14" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="🏫" style="-fx-font-size:28px;"/>
+        <Label text="Class Management" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+    </HBox>
+    <HBox spacing="14">
+        <VBox HBox.hgrow="ALWAYS" spacing="10">
+            <TableView fx:id="tbl" prefHeight="240" styleClass="data-tbl">
+                <columns>
+                    <TableColumn fx:id="colId"   text="ID"          prefWidth="50"/>
+                    <TableColumn fx:id="colName" text="Class Name"  prefWidth="160"/>
+                    <TableColumn fx:id="colDesc" text="Description" prefWidth="220"/>
+                    <TableColumn fx:id="colAct"  text="Actions"     prefWidth="140" sortable="false"/>
+                </columns>
+            </TableView>
+            <!-- Subject Assignment -->
+            <VBox styleClass="info-card" spacing="10">
+                <padding><Insets top="14" bottom="14" left="16" right="16"/></padding>
+                <Label text="📌  Assign Subjects to Class" styleClass="form-title"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS"><Label text="Class" styleClass="field-lbl"/><ComboBox fx:id="assignClsCmb" maxWidth="Infinity"/></VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS"><Label text="Subject" styleClass="field-lbl"/><ComboBox fx:id="assignSubCmb" maxWidth="Infinity"/></VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS"><Label text="Lecturer (optional)" styleClass="field-lbl"/><ComboBox fx:id="assignLecCmb" maxWidth="Infinity"/></VBox>
+                    <VBox spacing="4"><Label text=" " styleClass="field-lbl"/><Button text="➕ Assign" onAction="#doAssign" styleClass="btn-primary"/></VBox>
+                    <VBox spacing="4"><Label text=" " styleClass="field-lbl"/><Button text="➖ Remove" onAction="#doRemove" styleClass="btn-danger"/></VBox>
+                </HBox>
+                <Label text="Assigned subjects:" styleClass="field-lbl"/>
+                <ListView fx:id="assignedList" prefHeight="90"/>
+            </VBox>
+        </VBox>
+        <VBox styleClass="form-card" prefWidth="260" spacing="10">
+            <padding><Insets top="18" bottom="18" left="16" right="16"/></padding>
+            <Label fx:id="formTitle" text="Add Class" styleClass="form-title"/>
+            <Label text="Class Name *" styleClass="field-lbl"/>
+            <TextField fx:id="nameFld" promptText="e.g. Primary 1" styleClass="input-field"/>
+            <Label text="Description" styleClass="field-lbl"/>
+            <TextField fx:id="descFld" promptText="Optional" styleClass="input-field"/>
+            <HBox spacing="8">
+                <Button fx:id="saveBtn" text="Save Class" onAction="#doSave" styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Clear" onAction="#doClear" styleClass="btn-secondary" prefWidth="60"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

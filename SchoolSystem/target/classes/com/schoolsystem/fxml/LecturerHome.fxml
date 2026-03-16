@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.LecturerHomeController"
+      spacing="20" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="🏠" style="-fx-font-size:28px;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label fx:id="welcomeLbl" text="Hello!" styleClass="page-title"/>
+            <Label fx:id="dateLbl" text="" styleClass="page-sub"/>
+        </VBox>
+    </HBox>
+    <HBox spacing="16">
+        <VBox styleClass="stat-card blue" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="6">
+            <padding><Insets top="24" bottom="24" left="10" right="10"/></padding>
+            <Label text="🏫" style="-fx-font-size:34px;"/>
+            <Label fx:id="myClasses" text="–" styleClass="stat-num"/>
+            <Label text="My Classes" styleClass="stat-lbl"/>
+        </VBox>
+        <VBox styleClass="stat-card green" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="6">
+            <padding><Insets top="24" bottom="24" left="10" right="10"/></padding>
+            <Label text="👩‍🎓" style="-fx-font-size:34px;"/>
+            <Label fx:id="myStudents" text="–" styleClass="stat-num"/>
+            <Label text="My Students" styleClass="stat-lbl"/>
+        </VBox>
+    </HBox>
+    <VBox styleClass="info-card" spacing="8">
+        <padding><Insets top="16" bottom="16" left="18" right="18"/></padding>
+        <Label text="📌  How to use" styleClass="card-title"/>
+        <Label text="1. Click 'Enter Marks' → select your class, subject and semester → double-click cells to enter scores." styleClass="card-value" wrapText="true"/>
+        <Label text="2. Click 'Report Cards' → select student → preview → export as PDF, Word, or Excel." styleClass="card-value" wrapText="true"/>
+        <Label fx:id="dbLbl" text="" styleClass="hint-txt"/>
+    </VBox>
+</VBox>

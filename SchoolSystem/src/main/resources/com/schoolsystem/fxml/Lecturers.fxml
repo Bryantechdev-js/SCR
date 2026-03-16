@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.LecturersController"
+      spacing="14" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="👩‍🏫" style="-fx-font-size:28px;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label text="Lecturer Management" styleClass="page-title"/>
+            <Label fx:id="totalLbl" text="" styleClass="page-sub"/>
+        </VBox>
+    </HBox>
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tbl" HBox.hgrow="ALWAYS" styleClass="data-tbl">
+            <columns>
+                <TableColumn fx:id="colUser"    text="Username"  prefWidth="110"/>
+                <TableColumn fx:id="colName"    text="Full Name" prefWidth="160"/>
+                <TableColumn fx:id="colEmail"   text="Email"     prefWidth="170"/>
+                <TableColumn fx:id="colPhone"   text="Phone"     prefWidth="110"/>
+                <TableColumn fx:id="colRole"    text="Role"      prefWidth="80"/>
+                <TableColumn fx:id="colActions" text="Actions"   prefWidth="180" sortable="false"/>
+            </columns>
+        </TableView>
+        <VBox styleClass="form-card" prefWidth="290" spacing="10">
+            <padding><Insets top="18" bottom="18" left="16" right="16"/></padding>
+            <Label fx:id="formTitle" text="Register Lecturer" styleClass="form-title"/>
+            <Label text="Username *" styleClass="field-lbl"/>
+            <TextField fx:id="userFld" promptText="Unique username" styleClass="input-field"/>
+            <Label text="Full Name *" styleClass="field-lbl"/>
+            <TextField fx:id="nameFld" promptText="Full name" styleClass="input-field"/>
+            <Label text="Email" styleClass="field-lbl"/>
+            <TextField fx:id="emailFld" promptText="Email" styleClass="input-field"/>
+            <Label text="Phone" styleClass="field-lbl"/>
+            <TextField fx:id="phoneFld" promptText="Phone" styleClass="input-field"/>
+            <Label text="Password *" styleClass="field-lbl"/>
+            <PasswordField fx:id="passFld" promptText="Min 6 chars" styleClass="input-field"/>
+            <Label text="Confirm Password *" styleClass="field-lbl"/>
+            <PasswordField fx:id="confFld" promptText="Repeat password" styleClass="input-field"/>
+            <HBox spacing="8">
+                <Button fx:id="saveBtn" text="Save Lecturer" onAction="#doSave" styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Clear" onAction="#doClear" styleClass="btn-secondary" prefWidth="64"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

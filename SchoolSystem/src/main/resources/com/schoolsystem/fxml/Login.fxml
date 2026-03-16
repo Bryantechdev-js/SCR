@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.schoolsystem.controller.LoginController"
+            prefWidth="920" prefHeight="620" styleClass="login-root">
+    <HBox AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        <!-- Brand Panel -->
+        <VBox styleClass="login-brand" alignment="CENTER" spacing="16" prefWidth="440">
+            <padding><Insets top="60" bottom="60" left="50" right="50"/></padding>
+            <Label text="🎓" style="-fx-font-size:70px;"/>
+            <Label text="Primary School" styleClass="brand-title"/>
+            <Label text="Academic Automation System" styleClass="brand-subtitle"/>
+            <Separator style="-fx-opacity:0.3;" maxWidth="180"/>
+            <VBox spacing="10" alignment="CENTER_LEFT" maxWidth="300">
+                <Label text="✔  Cameroon-style Report Cards"      styleClass="brand-feat"/>
+                <Label text="✔  PDF · Word · Excel + QR Code"     styleClass="brand-feat"/>
+                <Label text="✔  Customize Header, Colors &amp; Logo" styleClass="brand-feat"/>
+                <Label text="✔  Auto Grading Engine"              styleClass="brand-feat"/>
+                <Label text="✔  MySQL + SQLite Offline Fallback"  styleClass="brand-feat"/>
+                <Label text="✔  Light &amp; Dark Mode"            styleClass="brand-feat"/>
+            </VBox>
+            <Label fx:id="versionLabel" text="v2.0.0" styleClass="brand-ver"/>
+        </VBox>
+        <!-- Form Panel -->
+        <VBox fx:id="formCard" styleClass="login-form" alignment="CENTER" spacing="16" HBox.hgrow="ALWAYS">
+            <padding><Insets top="50" bottom="50" left="60" right="60"/></padding>
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="themeBtn" text="🌙 Dark" onAction="#handleTheme" styleClass="btn-ghost"/>
+            </HBox>
+            <Label text="Welcome Back" styleClass="login-title"/>
+            <Label text="Sign in to continue" styleClass="login-sub"/>
+            <VBox spacing="5" maxWidth="340" fillWidth="true">
+                <Label text="Username" styleClass="field-lbl"/>
+                <TextField fx:id="usernameField" promptText="Enter username" styleClass="input-field" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="5" maxWidth="340" fillWidth="true">
+                <Label text="Password" styleClass="field-lbl"/>
+                <PasswordField fx:id="passwordField" promptText="Enter password" styleClass="input-field" maxWidth="Infinity"/>
+            </VBox>
+            <Label fx:id="errorLabel" text="" styleClass="error-msg" maxWidth="340" wrapText="true"/>
+            <StackPane maxWidth="340">
+                <Button fx:id="loginBtn" text="Sign In" onAction="#doLogin"
+                        styleClass="btn-primary" maxWidth="Infinity" prefHeight="46"/>
+                <ProgressIndicator fx:id="spinner" prefWidth="26" prefHeight="26"
+                                   StackPane.alignment="CENTER_RIGHT"
+                                   style="-fx-padding:0 14 0 0;"/>
+            </StackPane>
+            <Separator maxWidth="340"/>
+            <Label text="Default login:  admin  /  admin123" styleClass="hint-txt"/>
+            <Button text="Exit" onAction="#handleExit" styleClass="btn-ghost" maxWidth="340"/>
+        </VBox>
+    </HBox>
+</AnchorPane>

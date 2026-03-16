@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.HomeController"
+      spacing="20" styleClass="view-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="📊" style="-fx-font-size:28px;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label text="Dashboard" styleClass="page-title"/>
+            <Label fx:id="dateLabel" text="" styleClass="page-sub"/>
+        </VBox>
+        <Label fx:id="dbLabel" text="" styleClass="db-badge"/>
+    </HBox>
+    <!-- Stats row -->
+    <HBox spacing="16">
+        <VBox styleClass="stat-card blue" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="6">
+            <padding><Insets top="24" bottom="24" left="10" right="10"/></padding>
+            <Label text="👩‍🎓" style="-fx-font-size:34px;"/>
+            <Label fx:id="totalStudents" text="–" styleClass="stat-num"/>
+            <Label text="Students" styleClass="stat-lbl"/>
+        </VBox>
+        <VBox styleClass="stat-card green" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="6">
+            <padding><Insets top="24" bottom="24" left="10" right="10"/></padding>
+            <Label text="🏫" style="-fx-font-size:34px;"/>
+            <Label fx:id="totalClasses" text="–" styleClass="stat-num"/>
+            <Label text="Classes" styleClass="stat-lbl"/>
+        </VBox>
+        <VBox styleClass="stat-card orange" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="6">
+            <padding><Insets top="24" bottom="24" left="10" right="10"/></padding>
+            <Label text="📚" style="-fx-font-size:34px;"/>
+            <Label fx:id="totalSubjects" text="–" styleClass="stat-num"/>
+            <Label text="Subjects" styleClass="stat-lbl"/>
+        </VBox>
+        <VBox styleClass="stat-card purple" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="6">
+            <padding><Insets top="24" bottom="24" left="10" right="10"/></padding>
+            <Label text="👩‍🏫" style="-fx-font-size:34px;"/>
+            <Label fx:id="totalLecturers" text="–" styleClass="stat-num"/>
+            <Label text="Lecturers" styleClass="stat-lbl"/>
+        </VBox>
+    </HBox>
+    <!-- Info row -->
+    <HBox spacing="16">
+        <VBox styleClass="info-card" HBox.hgrow="ALWAYS" spacing="8">
+            <padding><Insets top="16" bottom="16" left="18" right="18"/></padding>
+            <Label text="📅  Current Semester" styleClass="card-title"/>
+            <Label fx:id="currentSemLabel" text="Loading…" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="info-card" HBox.hgrow="ALWAYS" spacing="8">
+            <padding><Insets top="16" bottom="16" left="18" right="18"/></padding>
+            <Label text="📌  Quick Start Guide" styleClass="card-title"/>
+            <Label text="1. Create Classes  2. Add Subjects  3. Register Students  4. Enter Marks  5. Generate Reports" styleClass="card-value" wrapText="true"/>
+        </VBox>
+    </HBox>
+</VBox>

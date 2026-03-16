@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.schoolsystem.controller.StudentsController"
+      spacing="14" styleClass="view-root">
+    
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="👩‍🎓" style="-fx-font-size:28px;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label text="Student Management" styleClass="page-title"/>
+            <Label fx:id="totalLbl" text="" styleClass="page-sub"/>
+        </VBox>
+        <TextField fx:id="searchFld" promptText="🔍 Search name or number…" prefWidth="260" styleClass="search-fld"/>
+    </HBox>
+
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tbl" HBox.hgrow="ALWAYS" styleClass="data-tbl">
+            <columns>
+                <TableColumn fx:id="colNo"       text="No."        prefWidth="80"/>
+                <TableColumn fx:id="colFirst"   text="First Name" prefWidth="120"/>
+                <TableColumn fx:id="colLast"    text="Last Name"  prefWidth="120"/>
+                <TableColumn fx:id="colClass"   text="Class"      prefWidth="100"/>
+                <TableColumn fx:id="colGender"  text="Gender"     prefWidth="70"/>
+                <TableColumn fx:id="colGuardian" text="Guardian"  prefWidth="130"/>
+                <TableColumn fx:id="colActions" text="Actions"    prefWidth="140" sortable="false"/>
+            </columns>
+        </TableView>
+
+        <ScrollPane prefWidth="320" styleClass="edge-to-edge" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" fitToWidth="true">
+            <content>
+                <VBox styleClass="form-card" spacing="10" minHeight="-Infinity">
+                    <padding><Insets top="18" bottom="18" left="16" right="16"/></padding>
+                    
+                    <Label fx:id="formTitle" text="Add Student" styleClass="form-title"/>
+                    
+                    <Label text="Student No" styleClass="field-lbl"/>
+                    <TextField fx:id="stuNoFld" styleClass="input-field"/>
+                    
+                    <Label text="First Name *" styleClass="field-lbl"/>
+                    <TextField fx:id="firstFld" promptText="First name" styleClass="input-field"/>
+                    
+                    <Label text="Last Name *" styleClass="field-lbl"/>
+                    <TextField fx:id="lastFld" promptText="Last name" styleClass="input-field"/>
+                    
+                    <Label text="Date of Birth" styleClass="field-lbl"/>
+                    <DatePicker fx:id="dobPicker" maxWidth="Infinity"/>
+                    
+                    <Label text="Gender" styleClass="field-lbl"/>
+                    <ComboBox fx:id="genderCmb" maxWidth="Infinity"/>
+                    
+                    <Label text="Class *" styleClass="field-lbl"/>
+                    <ComboBox fx:id="classCmb" maxWidth="Infinity"/>
+                    
+                    <Label text="Guardian Name" styleClass="field-lbl"/>
+                    <TextField fx:id="guardianFld" promptText="Parent/Guardian" styleClass="input-field"/>
+                    
+                    <Label text="Guardian Phone" styleClass="field-lbl"/>
+                    <TextField fx:id="guardianPhFld" promptText="Phone" styleClass="input-field"/>
+                    
+                    <Label text="Address" styleClass="field-lbl"/>
+                    <TextArea fx:id="addressFld" prefRowCount="2" styleClass="input-field"/>
+                    
+                    <HBox spacing="8">
+                        <Button fx:id="saveBtn" text="Save Student" onAction="#doSave" styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Clear" onAction="#doClear" styleClass="btn-secondary" prefWidth="64"/>
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </HBox>
+</VBox>
